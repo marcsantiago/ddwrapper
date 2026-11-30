@@ -153,7 +153,7 @@ func (c *Client) SimpleServiceCheck(name string, status statsd.ServiceCheckStatu
 // Wait for the threads to stop
 // Finally flush any remaining metrics that may have come in at the last moment
 func (c *Client) Close() error {
-	return c.Close()
+	return c.client.Close()
 }
 
 // Flush forces a flush of all the queued dogstatsd payloads

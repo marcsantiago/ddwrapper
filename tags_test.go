@@ -38,40 +38,31 @@ func TestTags_Pair(t *testing.T) {
 
 func BenchmarkTags_Pair2(b *testing.B) {
 	tags := Tags([]string{"network", "foobar"})
-	var n []string
-	_ = n
-	b.ResetTimer()
-	for i := 0; i < b.N; i++ {
-		n = tags.Pair()
+	for b.Loop() {
+		_ = tags.Pair()
 	}
 }
 
 func BenchmarkTags_Pair4(b *testing.B) {
 	tags := Tags([]string{"network", "foobar", "platform", "android"})
-	var n []string
-	_ = n
 	b.ResetTimer()
-	for i := 0; i < b.N; i++ {
-		n = tags.Pair()
+	for b.Loop() {
+		_ = tags.Pair()
 	}
 }
 
 func BenchmarkTags_Pair6(b *testing.B) {
 	tags := Tags([]string{"network", "foobar", "platform", "android", "auction_type", "static"})
-	var n []string
-	_ = n
 	b.ResetTimer()
-	for i := 0; i < b.N; i++ {
-		n = tags.Pair()
+	for b.Loop() {
+		_ = tags.Pair()
 	}
 }
 
 func BenchmarkTags_Pair8(b *testing.B) {
 	tags := Tags([]string{"network", "foobar", "platform", "android", "auction_type", "static", "publisher", "testpub"})
-	var n []string
-	_ = n
 	b.ResetTimer()
-	for i := 0; i < b.N; i++ {
-		n = tags.Pair()
+	for b.Loop() {
+		_ = tags.Pair()
 	}
 }
